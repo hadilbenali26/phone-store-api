@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "dist",
+    "rootDir": ".",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "moduleDetection": "force",
+    "noCheck": true
+  },
+  "include": ["server.ts", "swagger.ts", "src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

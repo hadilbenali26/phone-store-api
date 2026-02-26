@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+coverage/
+
+# runtime data
+*.log
+*.pid
+dev.db
+*.sqlite
+*.sqlite3
+
+# environment files
+.env
+.env.*
+!.env.example
+
+# uploads and local assets
+uploads/
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/

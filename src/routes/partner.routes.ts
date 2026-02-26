@@ -1,0 +1,13 @@
+import express from 'express';
+const router = express.Router();
+import * as partnerController from '../controllers/partner.controller';
+import { authenticate, authorize } from '../middleware/auth.middleware';
+import { validate } from '../middleware/validate.middleware';
+import { createPartnerSchema, updatePartnerSchema } from '../validators/partner.validator';
+import { getPagination } from '../utils/query';
+router.get('/', getPagination, partnerController.getAll);
+router.get('/:id', partnerController.getById);
+router.post('/', authenticate, authorize('admin'), validate(createPartnerSchema), partnerController.create);
+router.put('/:id', authenticate, authorize('admin'), validate(updatePartnerSchema), partnerController.update);
+router.delete('/:id', authenticate, authorize('admin'), partnerController.remove);
+export default router;

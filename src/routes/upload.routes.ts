@@ -1,0 +1,11 @@
+import express from 'express';
+const router = express.Router();
+import * as uploadController from '../controllers/upload.controller';
+import { authenticate } from '../middleware/auth.middleware';
+import { uploadSingle, handleUpload } from '../middleware/upload.middleware';
+import { validate } from '../middleware/validate.middleware';
+import { deleteUploadSchema } from '../validators/upload.validator';
+router.post('/single', authenticate, uploadSingle('file'), uploadController.uploadSingle);
+router.post('/multiple', authenticate, handleUpload('files', 10), uploadController.uploadMultiple);
+router.delete('/', authenticate, validate(deleteUploadSchema), uploadController.removeUploadedFile);
+export default router;

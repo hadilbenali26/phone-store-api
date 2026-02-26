@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("partner")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  partner   Partner?
+}
+
+model Partner {
+  id         Int      @id @default(autoincrement())
+  name       String
+  email      String   @unique
+  phone      String
+  verified   Boolean  @default(false)
+  userId     Int?     @unique
+  user       User?    @relation(fields: [userId], references: [id])
+  createdAt  DateTime @default(now())
+  phones     Phone[]
+}
+
+model Phone {
+  id          Int      @id @default(autoincrement())
+  brand       String
+  model       String
+  condition   String
+  price       Float
+  storage     String
+  color       String
+  description String?
+  available   Boolean  @default(true)
+  partnerId   Int
+  partner     Partner  @relation(fields: [partnerId], references: [id])
+  images      Image[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Image {
+  id        Int      @id @default(autoincrement())
+  filename  String
+  url       String
+  phoneId   Int
+  phone     Phone    @relation(fields: [phoneId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
